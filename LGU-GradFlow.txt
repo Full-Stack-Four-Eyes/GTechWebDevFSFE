@@ -1,0 +1,179 @@
+LGU-GradFlow 
+
+Portal for Lahore Garrison University
+
+Project Implementation Guidelines
+
+Updated Development and Academic Integrity Guidelines
+
+The project must be developed using your own logic, design, and
+implementation approach.
+
+Internet access is allowed.
+
+Use of Al-assisted coding tools (Cursor, Lovable, GitHub Copilot,
+ChatGPT Code Generator, etc.) is allowed.
+
+Exact copy-paste from github repo will result in disqualification.
+Challenge tasks are intentionally designed to:
+
+Require strong logic-building.
+
+Require understanding of workflow/process automation.
+
+Require modular integration and clean architecture.
+
+Require strong modem tech knowledge
+
+All work must be original, functional, and testable offline.
+
+Maintain proper version control with incremental commits.
+° Evaluation Will Prioritize
+
+1. Implementation depth and correctness.
+
+2. Code structure, originality, and maintainability.
+
+3. UI/UX quality and clarity.
+
+4. Logical integration of workflows and modules.
+
+
+Project Implementation Guidelines
+
+The FYP & Degree Workflow Automation Portal is a complete
+academic management system designed to digitize all manual processes,
+reduce delays, and ensure transparent tracking for:
+
+Final Year Project (FYP) Lifecycle
+Idea - Supervisor - Proposal - SRS - Internal - External.
+
+Degree Completion Workflow: Replaces 4 manual clearance forms with a
+unified automated system.
+
+
+User role and responsiblities
+1. Student
+Submit FYP idea.
+Select supervisor.
+Upload Proposal, SRS, Final Documentation.
+Track FYP stage progress.
+Submit Degree Clearance request.
+View multi-department clearance progress.
+
+2.Supervisor
+Approve/reject FYP idea.
+Accept/reject supervisor selection.
+Upload plagiarism & AL similarity reports.
+Approve Proposal readiness.
+Approve SRS.
+Approve Internal stage.
+Forward to the next stage.
+
+
+3.INternal/External Examiner
+
+Evaluate Proposal.
+Evaluate SRS.
+Conduct Evaluation.
+enter marks and feedback.
+
+
+4. HOD
+Verify supervisor assignment.
+Approve FYP enrollment.
+Approve department-level Degree Clearance.
+
+
+
+5. Dean / Academic Office
+
+Approve academic clearance.
+Confirm academic eligibility.
+
+
+
+6. Student Affairs
+
+Approve hostel/library/lab clearance.
+Validate student activity records.
+
+
+7. Accounts Office
+Check dues.
+Approve financial clearance.
+
+
+8. System Admin
+Manage users & permissions.
+Configure workflows.
+Ensure security.
+
+
+
+Core Functional Requirements
+
+1. Authentication & Authorization
+
+* Multi-role user system.
+° Secure login.
+Encrypted passwords.
+Role-specific interfaces.
+
+
+2. FYP Management System
+
+FYP Idea Submission (If duplicate - Reject)
+Supervisor Selection
+Enrollment Done
+Proposal Defense Workflow
+SRS Phase
+Internal Evaluation
+External Evaluation
+
+3. Degree Completion Workflow
+
+Unified Digital Clearance System
+Department Clearance
+Academic Clearance
+Student Affairs Clearance
+
+Accounts Clearance
+Once complete - Student receives Degree Completion Confirmation.
+
+
+4. Notification System
+
+* Approval/rejection alerts.
+Document reminders.
+Stage progression updates.
+
+
+5. Document Management
+Upload/download Proposal, SRS, Thesis.
+Store reports and clearance files.
+
+
+6. Admin Dashboard
+
+View FYP progress.
+View clearance statuses.
+Monitor pending approvals.
+Analytics across departments.
+
+
+
+Design Goals
+
+1. Functionality (40%): Does the system meet requirements, work correctly,
+
+and show correct integration?
+2. Design (30%): Is the UI visually appealing, consistent, and user-friendly?
+
+3. Creativity (20%): Does it show originality and innovative
+
+problem-solving?
+4, Presentation (10%): How clearly and confidently is it demonstrated and
+
+explained?
+
