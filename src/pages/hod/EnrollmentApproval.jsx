@@ -4,6 +4,7 @@ import { collection, query, where, getDocs, doc, updateDoc, serverTimestamp, ord
 import { db } from '../../config/firebase';
 import { createNotification } from '../../services/notificationService';
 import { getUserData } from '../../services/firestoreHelpers';
+import { ClipboardCheck } from 'lucide-react';
 
 function EnrollmentApproval() {
   const { userData } = useAuth();
@@ -92,70 +93,84 @@ function EnrollmentApproval() {
   return (
     <div className="max-w-6xl mx-auto">
       <div className="mb-6">
-        <h1 className="text-3xl font-bold text-gray-900">Enrollment Approval</h1>
-        <p className="text-gray-600 mt-2">Approve or reject FYP enrollments</p>
+        <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">Enrollment Approval</h1>
+        <p className="text-gray-600 dark:text-gray-400 mt-2">Approve or reject FYP enrollments</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="card">
-          <h2 className="text-xl font-semibold text-gray-900 mb-4">Pending Enrollments</h2>
+          <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Pending Enrollments</h2>
           <div className="space-y-4">
             {enrollments.filter(e => e.enrollment_status === 'pending').map((enrollment) => (
               <div
                 key={enrollment.id}
-                className="border border-gray-200 rounded-lg p-4 cursor-pointer hover:shadow-md transition-shadow"
+                className={`border rounded-lg p-4 cursor-pointer transition-all ${
+                  selectedEnrollment?.id === enrollment.id
+                    ? 'border-primary-500 dark:border-primary-400 bg-primary-50 dark:bg-primary-900/20 shadow-md'
+                    : 'border-gray-200 dark:border-gray-700 hover:shadow-md dark:hover:shadow-gray-900/50 bg-white dark:bg-gray-800'
+                }`}
                 onClick={() => setSelectedEnrollment(enrollment)}
               >
-                <h3 className="font-semibold text-gray-900">{enrollment.title}</h3>
-                <p className="text-sm text-gray-600 mt-1">Student: {enrollment.student?.name}</p>
-                <p className="text-sm text-gray-600">Supervisor: {enrollment.supervisor?.name}</p>
+                <h3 className="font-semibold text-gray-900 dark:text-gray-100">{enrollment.title}</h3>
+                <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">Student: {enrollment.student?.name}</p>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Supervisor: {enrollment.supervisor?.name}</p>
               </div>
             ))}
           </div>
         </div>
 
-        {selectedEnrollment && (
-          <div className="card">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">Enrollment Details</h2>
-            <div className="space-y-4">
-              <div>
-                <h3 className="font-semibold text-gray-900">{selectedEnrollment.title}</h3>
-                <p className="text-sm text-gray-600 mt-1">Student: {selectedEnrollment.student?.name}</p>
-                <p className="text-sm text-gray-600">Supervisor: {selectedEnrollment.supervisor?.name}</p>
-              </div>
-              <div>
-                <p className="text-sm font-medium text-gray-700">Description:</p>
-                <p className="text-sm text-gray-600 mt-1">{selectedEnrollment.description}</p>
-              </div>
+        <div className="card">
+          {selectedEnrollment ? (
+            <>
+              <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Enrollment Details</h2>
+              <div className="space-y-4">
+                <div>
+                  <h3 className="font-semibold text-gray-900 dark:text-gray-100">{selectedEnrollment.title}</h3>
+                  <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">Student: {selectedEnrollment.student?.name}</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">Supervisor: {selectedEnrollment.supervisor?.name}</p>
+                </div>
+                <div>
+                  <p className="text-sm font-medium text-gray-700 dark:text-gray-300">Description:</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">{selectedEnrollment.description}</p>
+                </div>
 
-              <div>
-                <label className="label">Remarks</label>
-                <textarea
-                  className="input-field"
-                  rows="3"
-                  value={remarks}
-                  onChange={(e) => setRemarks(e.target.value)}
-                  placeholder="Enter your remarks"
-                />
-              </div>
+                <div>
+                  <label className="label">Remarks</label>
+                  <textarea
+                    className="input-field"
+                    rows="3"
+                    value={remarks}
+                    onChange={(e) => setRemarks(e.target.value)}
+                    placeholder="Enter your remarks"
+                  />
+                </div>
 
-              <div className="flex space-x-4">
-                <button
-                  onClick={() => handleApproveReject(selectedEnrollment.id, 'approve')}
-                  className="flex-1 bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700"
-                >
-                  Approve
-                </button>
-                <button
-                  onClick={() => handleApproveReject(selectedEnrollment.id, 'reject')}
-                  className="flex-1 bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700"
-                >
-                  Reject
-                </button>
+                <div className="flex space-x-4 pt-4">
+                  <button
+                    onClick={() => handleApproveReject(selectedEnrollment.id, 'approve')}
+                    className="flex-1 bg-green-600 dark:bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-700 dark:hover:bg-green-600 transition-colors font-medium"
+                  >
+                    Approve
+                  </button>
+                  <button
+                    onClick={() => handleApproveReject(selectedEnrollment.id, 'reject')}
+                    className="flex-1 bg-red-600 dark:bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-700 dark:hover:bg-red-600 transition-colors font-medium"
+                  >
+                    Reject
+                  </button>
+                </div>
+              </div>
+            </>
+          ) : (
+            <div className="flex items-center justify-center h-full min-h-[400px]">
+              <div className="text-center">
+                <ClipboardCheck className="h-16 w-16 text-gray-300 dark:text-gray-600 mx-auto mb-4" />
+                <p className="text-gray-500 dark:text-gray-400 text-lg font-medium">Select an enrollment to review</p>
+                <p className="text-gray-400 dark:text-gray-500 text-sm mt-2">Click on an enrollment from the list to view details</p>
               </div>
             </div>
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </div>
   );

@@ -1,5 +1,6 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
+import { ThemeProvider } from './contexts/ThemeContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import Layout from './components/Layout';
 
@@ -13,6 +14,9 @@ import FYPSubmission from './pages/student/FYPSubmission';
 import SupervisorSelection from './pages/student/SupervisorSelection';
 import FYPTracking from './pages/student/FYPTracking';
 import DegreeClearance from './pages/student/DegreeClearance';
+import ProposalUpload from './pages/student/ProposalUpload';
+import SRSUpload from './pages/student/SRSUpload';
+import FinalDocumentUpload from './pages/student/FinalDocumentUpload';
 
 // Supervisor pages
 import SupervisorDashboard from './pages/supervisor/SupervisorDashboard';
@@ -49,8 +53,9 @@ import CreateAdmin from './pages/admin/CreateAdmin';
 
 function App() {
   return (
-    <AuthProvider>
-      <Router>
+    <ThemeProvider>
+      <AuthProvider>
+        <Router>
         <Routes>
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
@@ -76,6 +81,21 @@ function App() {
             <Route path="/student/fyp-tracking" element={
               <ProtectedRoute allowedRoles={['student']}>
                 <FYPTracking />
+              </ProtectedRoute>
+            } />
+            <Route path="/student/proposal-upload" element={
+              <ProtectedRoute allowedRoles={['student']}>
+                <ProposalUpload />
+              </ProtectedRoute>
+            } />
+            <Route path="/student/srs-upload" element={
+              <ProtectedRoute allowedRoles={['student']}>
+                <SRSUpload />
+              </ProtectedRoute>
+            } />
+            <Route path="/student/final-document-upload" element={
+              <ProtectedRoute allowedRoles={['student']}>
+                <FinalDocumentUpload />
               </ProtectedRoute>
             } />
             <Route path="/student/degree-clearance" element={
@@ -192,7 +212,8 @@ function App() {
           </Route>
         </Routes>
       </Router>
-    </AuthProvider>
+      </AuthProvider>
+    </ThemeProvider>
   );
 }
 

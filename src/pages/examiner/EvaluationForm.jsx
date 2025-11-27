@@ -25,14 +25,26 @@ function EvaluationForm() {
 
   async function loadEvaluation() {
     try {
+      if (!id) {
+        console.error('Evaluation ID is missing');
+        setLoading(false);
+        return;
+      }
+
       const evaluationRef = doc(db, 'fyp_evaluations', id);
       const evaluationDoc = await getDoc(evaluationRef);
       
-      if (evaluationDoc.exists()) {
-        const data = { id: evaluationDoc.id, ...evaluationDoc.data() };
-        
-        // Get idea data
-        if (data.idea_id) {
+      if (!evaluationDoc.exists()) {
+        console.error('Evaluation not found:', id);
+        setLoading(false);
+        return;
+      }
+
+      const data = { id: evaluationDoc.id, ...evaluationDoc.data() };
+      
+      // Get idea data
+      if (data.idea_id) {
+        try {
           const ideaDocRef = doc(db, 'fyp_ideas', data.idea_id);
           const ideaDoc = await getDoc(ideaDocRef);
           if (ideaDoc.exists()) {
@@ -45,15 +57,17 @@ function EvaluationForm() {
               data.idea.student = student;
             }
           }
+        } catch (err) {
+          console.error('Error loading idea data:', err);
         }
-        
-        setEvaluation(data);
-        setFormData({
-          marks: data.marks?.toString() || '',
-          feedback: data.feedback || '',
-          recommendations: data.recommendations || ''
-        });
       }
+      
+      setEvaluation(data);
+      setFormData({
+        marks: data.marks?.toString() || '',
+        feedback: data.feedback || '',
+        recommendations: data.recommendations || ''
+      });
     } catch (error) {
       console.error('Error loading evaluation:', error);
     } finally {
@@ -95,28 +109,34 @@ function EvaluationForm() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600 dark:border-primary-400"></div>
       </div>
     );
   }
 
   if (!evaluation) {
-    return <div>Evaluation not found</div>;
+    return (
+      <div className="max-w-3xl mx-auto">
+        <div className="card">
+          <p className="text-gray-600 dark:text-gray-400">Evaluation not found</p>
+        </div>
+      </div>
+    );
   }
 
   return (
     <div className="max-w-3xl mx-auto">
       <div className="mb-6">
-        <h1 className="text-3xl font-bold text-gray-900">Evaluation Form</h1>
-        <p className="text-gray-600 mt-2">{type} Evaluation</p>
+        <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">Evaluation Form</h1>
+        <p className="text-gray-600 dark:text-gray-400 mt-2">{type} Evaluation</p>
       </div>
 
       <div className="card mb-6">
-        <h2 className="text-xl font-semibold text-gray-900 mb-4">Project Details</h2>
+        <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Project Details</h2>
         <div className="space-y-2">
-          <p><span className="font-medium">Title:</span> {evaluation.idea?.title}</p>
-          <p><span className="font-medium">Student:</span> {evaluation.idea?.student?.name}</p>
-          <p><span className="font-medium">Email:</span> {evaluation.idea?.student?.email}</p>
+          <p className="text-gray-700 dark:text-gray-300"><span className="font-medium">Title:</span> {evaluation.idea?.title}</p>
+          <p className="text-gray-700 dark:text-gray-300"><span className="font-medium">Student:</span> {evaluation.idea?.student?.name}</p>
+          <p className="text-gray-700 dark:text-gray-300"><span className="font-medium">Email:</span> {evaluation.idea?.student?.email}</p>
         </div>
       </div>
 

@@ -16,19 +16,40 @@ function SupervisorSelection() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    loadData();
-  }, []);
+    if (userData?.id) {
+      loadData();
+    }
+  }, [userData?.id]);
 
   async function loadData() {
     try {
+      if (!userData?.id) {
+        console.warn('User data ID not available');
+        setLoading(false);
+        return;
+      }
+      
+      console.log('Loading supervisors and ideas for student:', userData.id);
       const [ideasData, supervisorsData] = await Promise.all([
         getStudentFYPIdeas(userData.id),
         getSupervisors()
       ]);
-      setIdeas(ideasData?.filter(i => i.status === 'approved') || []);
+      
+      console.log('Loaded ideas:', ideasData);
+      console.log('Loaded supervisors:', supervisorsData);
+      
+      // Show all pending or approved ideas that don't have a supervisor yet
+      const availableIdeas = ideasData?.filter(i => 
+        (i.status === 'pending' || i.status === 'approved') && 
+        !i.supervisor_id
+      ) || [];
+      
+      setIdeas(availableIdeas);
       setSupervisors(supervisorsData || []);
     } catch (error) {
       console.error('Error loading data:', error);
+      setIdeas([]);
+      setSupervisors([]);
     } finally {
       setLoading(false);
     }
@@ -75,25 +96,27 @@ function SupervisorSelection() {
   return (
     <div className="max-w-3xl mx-auto">
       <div className="mb-6">
-        <h1 className="text-3xl font-bold text-gray-900">Select Supervisor</h1>
-        <p className="text-gray-600 mt-2">Choose a supervisor for your approved FYP idea</p>
+        <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">Select Supervisor</h1>
+        <p className="text-gray-600 dark:text-gray-400 mt-2">Choose a supervisor for your FYP idea</p>
       </div>
 
       <div className="card">
         {error && (
-          <div className="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 rounded-lg text-sm">
+          <div className="mb-4 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-400 rounded-lg text-sm">
             {error}
           </div>
         )}
 
         {ideas.length === 0 ? (
           <div className="text-center py-8">
-            <p className="text-gray-500 mb-4">No approved FYP ideas found</p>
+            <p className="text-gray-500 dark:text-gray-400 mb-4">
+              No FYP ideas available for supervisor selection. Ideas that already have a supervisor assigned cannot be changed.
+            </p>
             <button
               onClick={() => navigate('/student/fyp-submission')}
               className="btn-primary"
             >
-              Submit FYP Idea
+              Submit New FYP Idea
             </button>
           </div>
         ) : (
@@ -117,19 +140,27 @@ function SupervisorSelection() {
 
             <div>
               <label className="label">Select Supervisor *</label>
-              <select
-                className="input-field"
-                value={selectedSupervisor}
-                onChange={(e) => setSelectedSupervisor(e.target.value)}
-                required
-              >
-                <option value="">Choose a supervisor</option>
-                {supervisors.map((supervisor) => (
-                  <option key={supervisor.id} value={supervisor.id}>
-                    {supervisor.name} - {supervisor.department}
-                  </option>
-                ))}
-              </select>
+              {supervisors.length === 0 ? (
+                <div className="p-4 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg">
+                  <p className="text-sm text-yellow-800 dark:text-yellow-300">
+                    No approved supervisors available. Supervisors must be approved by an administrator before they can be selected.
+                  </p>
+                </div>
+              ) : (
+                <select
+                  className="input-field"
+                  value={selectedSupervisor}
+                  onChange={(e) => setSelectedSupervisor(e.target.value)}
+                  required
+                >
+                  <option value="">Choose a supervisor</option>
+                  {supervisors.map((supervisor) => (
+                    <option key={supervisor.id} value={supervisor.id}>
+                      {supervisor.name} - {supervisor.department || 'No department'}
+                    </option>
+                  ))}
+                </select>
+              )}
             </div>
 
             <div className="flex space-x-4">

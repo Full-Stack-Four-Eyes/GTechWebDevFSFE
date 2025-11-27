@@ -29,6 +29,10 @@ function FYPSubmission() {
     setLoading(true);
 
     try {
+      if (!userData?.id) {
+        throw new Error('User data not available. Please refresh the page.');
+      }
+      
       const idea = await submitFYPIdea(userData.id, formData);
       
       // Create notification for HOD
@@ -39,8 +43,10 @@ function FYPSubmission() {
         'info'
       );
 
-      navigate('/student');
+      // Navigate to dashboard after successful submission
+      navigate('/student', { replace: true });
     } catch (err) {
+      console.error('Error submitting FYP idea:', err);
       setError(err.message || 'Failed to submit FYP idea');
     } finally {
       setLoading(false);
@@ -50,13 +56,13 @@ function FYPSubmission() {
   return (
     <div className="max-w-3xl mx-auto">
       <div className="mb-6">
-        <h1 className="text-3xl font-bold text-gray-900">Submit FYP Idea</h1>
-        <p className="text-gray-600 mt-2">Submit your Final Year Project idea for approval</p>
+        <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">Submit FYP Idea</h1>
+        <p className="text-gray-600 dark:text-gray-400 mt-2">Submit your Final Year Project idea for approval</p>
       </div>
 
       <div className="card">
         {error && (
-          <div className="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 rounded-lg text-sm">
+          <div className="mb-4 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-400 rounded-lg text-sm">
             {error}
           </div>
         )}

@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
-import { GraduationCap } from 'lucide-react';
+import { useTheme } from '../contexts/ThemeContext';
+import { Sun, Moon } from 'lucide-react';
+import logo from '../assets/LGULogo.png';
 
 function Login() {
   const [email, setEmail] = useState('');
@@ -9,6 +11,7 @@ function Login() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const { login, userRole, loading: authLoading } = useAuth();
+  const { darkMode, toggleDarkMode } = useTheme();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -52,19 +55,32 @@ function Login() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary-50 to-primary-100 px-4">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary-50 to-primary-100 dark:from-gray-900 dark:to-gray-800 px-4 transition-colors">
+      {/* Dark Mode Toggle */}
+      <button
+        onClick={toggleDarkMode}
+        className="absolute top-4 right-4 p-2 rounded-lg hover:bg-white/10 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300 transition-colors"
+        aria-label="Toggle dark mode"
+      >
+        {darkMode ? <Sun className="h-6 w-6" /> : <Moon className="h-6 w-6" />}
+      </button>
+
       <div className="max-w-md w-full">
         <div className="card">
           <div className="text-center mb-8">
             <div className="flex justify-center mb-4">
-              <GraduationCap className="h-16 w-16 text-primary-600" />
+              <img 
+                src={logo} 
+                alt="LGU Logo" 
+                className="h-20 w-auto object-contain"
+              />
             </div>
-            <h1 className="text-3xl font-bold text-gray-900 mb-2">LGU GradFlow</h1>
-            <p className="text-gray-600">Lahore Garrison University</p>
+            <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-2">LGU GradFlow</h1>
+            <p className="text-gray-600 dark:text-gray-400">Lahore Garrison University</p>
           </div>
 
           {error && (
-            <div className="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 rounded-lg text-sm">
+            <div className="mb-4 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-400 rounded-lg text-sm">
               {error}
             </div>
           )}
@@ -103,17 +119,11 @@ function Login() {
             </button>
           </form>
 
-          <div className="mt-6 space-y-3 text-center">
-            <p className="text-sm text-gray-600">
+          <div className="mt-6 text-center">
+            <p className="text-sm text-gray-600 dark:text-gray-400">
               Don't have an account?{' '}
-              <Link to="/register" className="text-primary-600 hover:text-primary-700 font-medium">
+              <Link to="/register" className="text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 font-medium">
                 Register
-              </Link>
-            </p>
-            <p className="text-xs text-gray-500">
-              Need to create admin account?{' '}
-              <Link to="/create-admin" className="text-primary-600 hover:text-primary-700 font-medium">
-                Create Admin
               </Link>
             </p>
           </div>
